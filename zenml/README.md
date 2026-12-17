@@ -32,7 +32,7 @@ Each lesson has its own folder under `lessons/`, its own GitHub issue and its ow
 
 | #  | Lesson            | Docs                                                                                               | Status |
 |----|-------------------|----------------------------------------------------------------------------------------------------|--------|
-| 01 | Installation      | [Installation](https://docs.zenml.io/getting-started/installation)                                 | ⚪ Planned |
+| 01 | Installation      | [Installation](https://docs.zenml.io/getting-started/installation)                                 | 🟢 Done    |
 | 02 | Hello World       | [Hello World](https://docs.zenml.io/getting-started/hello-world)                                   | ⚪ Planned |
 | 03 | Core concepts     | [Core Concepts](https://docs.zenml.io/getting-started/core-concepts)                               | ⚪ Planned |
 | 04 | First ML pipeline | [Create an ML pipeline](https://docs.zenml.io/user-guides/starter-guide/create-an-ml-pipeline)     | ⚪ Planned |
