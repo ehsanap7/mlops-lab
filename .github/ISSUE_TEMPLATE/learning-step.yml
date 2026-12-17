@@ -1,0 +1,39 @@
+name: Learning step
+description: One lesson from a tool's official documentation
+title: "[<tool>] Lesson NN: <topic>"
+labels: ["learning"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What I want to understand or be able to do after this lesson.
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documentation
+      description: Links to the official docs pages this lesson follows.
+    validations:
+      required: true
+  - type: textarea
+    id: concepts
+    attributes:
+      label: Concepts to understand
+      description: Key ideas, and how they compare with tools I already know.
+  - type: textarea
+    id: tasks
+    attributes:
+      label: Tasks
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How I know the lesson is done.
+    validations:
+      required: true
