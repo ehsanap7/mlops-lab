@@ -27,7 +27,7 @@ Each lesson has its own folder under `lessons/`, its own GitHub issue and its ow
 
 | #  | Lesson                      | Docs                                                                                  | Status     |
 |----|-----------------------------|---------------------------------------------------------------------------------------|------------|
-| 01 | Hello World Python          | [Write your first Dockerfile](https://docs.docker.com/learn/content/write-your-first-dockerfile/) | ⚪ Planned |
+| 01 | Hello World Python          | [Write your first Dockerfile](https://docs.docker.com/learn/content/write-your-first-dockerfile/) | 🟢 Done |
 | 02 | Container lifecycle and CLI | [docker container](https://docs.docker.com/reference/cli/docker/container/)           | ⚪ Planned |
 | 03 | Dockerfile in depth         | [Dockerfile reference](https://docs.docker.com/reference/dockerfile/)                 | ⚪ Planned |
 

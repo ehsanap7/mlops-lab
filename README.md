@@ -42,8 +42,9 @@ mlops-lab/
 │   ├── lessons/              # one folder per lesson (01-installation, 02-hello-world, ...)
 │   ├── src/zenml_lab/        # helpers shared across lessons
 │   └── tests/
-├── docker/                   # Docker: lesson index and one build context per lesson
-│   └── README.md
+├── docker/                   # Docker: one build context per lesson
+│   ├── README.md             # setup, lesson index
+│   └── lessons/              # one folder per lesson, each with its own Dockerfile
 ├── integrations/             # later: projects that combine several tools
 ├── .github/                  # CI workflow, issue and PR templates
 ├── pyproject.toml            # repo-wide dev tools (Ruff, pre-commit) and shared Ruff config
