@@ -27,7 +27,7 @@ documentation, and build production-oriented ML engineering skills along the way
 | [DVC](https://dvc.org/)                           | Data and model versioning         | ⚪ Planned     |
 | [Evidently AI](https://www.evidentlyai.com/)      | Data and model monitoring         | ⚪ Planned     |
 | [MinIO](https://min.io/)                          | S3-compatible object storage      | ⚪ Planned     |
-| [Docker](https://www.docker.com/)                 | Containerization                  | ⚪ Planned     |
+| [Docker](docker/)                                 | Containerization                  | 🟡 In progress |
 | [Kubernetes](https://kubernetes.io/)              | Container orchestration           | ⚪ Planned     |
 
 Status: ⚪ Planned · 🟡 In progress · 🟢 Done
@@ -42,6 +42,8 @@ mlops-lab/
 │   ├── lessons/              # one folder per lesson (01-installation, 02-hello-world, ...)
 │   ├── src/zenml_lab/        # helpers shared across lessons
 │   └── tests/
+├── docker/                   # Docker: lesson index and one build context per lesson
+│   └── README.md
 ├── integrations/             # later: projects that combine several tools
 ├── .github/                  # CI workflow, issue and PR templates
 ├── pyproject.toml            # repo-wide dev tools (Ruff, pre-commit) and shared Ruff config
@@ -51,11 +53,13 @@ mlops-lab/
 
 ### Design decisions
 
-- **One independent uv project per tool.** Each tool folder has its own `pyproject.toml` and
+- **One independent uv project per Python tool.** Each one has its own `pyproject.toml` and
   `uv.lock`. MLOps tools often pin conflicting versions of shared libraries (for example,
   Airflow and ZenML), so separate lockfiles keep each tool installable on its own.
 - **Root project = tooling only.** The root `pyproject.toml` holds Ruff and pre-commit and
   the shared lint configuration, which every tool project extends. It contains no code.
+- **Docker lessons are build contexts.** `docker/` is not a uv project: each lesson folder holds
+  its own `Dockerfile` and app, and dependencies are installed inside the image.
 - **Lessons follow the docs.** Each lesson maps to a page of the tool's official
   documentation and lives in its own numbered folder.
 
@@ -99,7 +103,8 @@ Issue → branch (learn/<issue>-<topic>) → small commits → pull request → 
 4. **MinIO:** S3-compatible storage for artifacts and data.
 5. **Prefect and Apache Airflow:** general-purpose workflow orchestration, compared with ZenML.
 6. **Evidently AI:** data drift and model monitoring.
-7. **Docker and Kubernetes:** containerized pipelines and running them on a cluster.
+7. **Docker and Kubernetes:** containers for training and serving, then running them on a cluster.
+   Docker runs in parallel with ZenML.
 8. **Integrations:** an end-to-end project that combines the tools.
 
 ## License
