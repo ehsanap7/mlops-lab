@@ -1,4 +1,4 @@
-# Lesson 01: Installation and local server
+# Step 03: Install, init and dashboard
 
 Docs: [Installation](https://docs.zenml.io/getting-started/installation) ·
 [Welcome to ZenML](https://docs.zenml.io/getting-started/introduction)
