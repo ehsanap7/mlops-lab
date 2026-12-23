@@ -39,7 +39,7 @@ mlops-lab/
 ├── zenml/                    # ZenML: its own uv project
 │   ├── pyproject.toml        # ZenML dependencies, pinned in zenml/uv.lock
 │   ├── README.md             # concepts, architecture, setup, lesson index
-│   ├── lessons/              # one folder per lesson (01-installation, 02-hello-world, ...)
+│   ├── lessons/              # one folder per roadmap step (03-installation, 04-hello-world, ...)
 │   ├── src/zenml_lab/        # helpers shared across lessons
 │   └── tests/
 ├── docker/                   # Docker: one build context per lesson
