@@ -42,7 +42,7 @@ Everything runs on my laptop. The goal is to think in steps, pipelines and artif
 | 02 | What ZenML is, and isn't          |                                          | 🟢 Done |
 | 03 | Install, init and dashboard       | [03-installation](lessons/03-installation/) | 🟢 Done |
 | 04 | Hello World pipeline              | [04-hello-world](lessons/04-hello-world/)   | 🟢 Done |
-| 05 | Steps in depth                    |                                          | ⚪ Planned |
+| 05 | Steps in depth                    | [05-steps-in-depth](lessons/05-steps-in-depth/) | 🟢 Done |
 | 06 | Artifacts and materializers       |                                          | ⚪ Planned |
 | 07 | Caching                           |                                          | ⚪ Planned |
 | 08 | Configuration                     |                                          | ⚪ Planned |
