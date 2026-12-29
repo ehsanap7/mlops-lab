@@ -1,0 +1,18 @@
+[project]
+name = "mlflow-lab"
+version = "0.1.0"
+description = "Learning MLflow step by step with one small regression project"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "MohammadEhsan Akhavanpour" }]
+dependencies = [
+    "mlflow>=3.19.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+extend = "../pyproject.toml"

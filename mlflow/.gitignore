@@ -1,0 +1,2 @@
+# MLflow local database (experiments, runs, metrics)
+mlflow.db*
