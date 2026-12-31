@@ -3,7 +3,8 @@
 import mlflow
 import pandas as pd
 from sklearn.datasets import load_diabetes
-from sklearn.linear_model import LinearRegression
+from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.metrics import r2_score, root_mean_squared_error
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
@@ -12,6 +13,7 @@ from sklearn.preprocessing import StandardScaler
 RANDOM_STATE = 42
 TRACKING_URI = "sqlite:///mlflow.db"
 EXPERIMENT = "diabetes"
+RIDGE_ALPHAS = [1, 10, 100, 1000]
 
 
 def load_splits():
@@ -29,9 +31,15 @@ def load_splits():
     return X_train, X_val, X_test, y_train, y_val, y_test
 
 
-def build_model():
-    """Chain two steps: rescale the inputs, then fit a linear regression."""
-    return make_pipeline(StandardScaler(), LinearRegression())
+def candidate_models():
+    """List the models to compare: a baseline, linear regression and four Ridge models."""
+    models = {
+        "baseline": DummyRegressor(strategy="mean"),
+        "linear-regression": LinearRegression(),
+    }
+    for alpha in RIDGE_ALPHAS:
+        models[f"ridge-{alpha}"] = Ridge(alpha=alpha)
+    return models
 
 
 def evaluate(model, X, y):  # noqa: N803
@@ -43,23 +51,28 @@ def evaluate(model, X, y):  # noqa: N803
     }
 
 
-def track(model, metrics, X_train):  # noqa: N803
-    """Save the settings, the scores and the model in one MLflow run."""
-    mlflow.set_tracking_uri(TRACKING_URI)
-    mlflow.set_experiment(EXPERIMENT)
-
-    with mlflow.start_run(run_name="linear-regression") as run:
+def train_and_track(name, regressor, X_train, y_train, X_val, y_val):  # noqa: N803
+    """Train one model inside its own MLflow run and return its validation scores."""
+    with mlflow.start_run(run_name=name):
+        # Settings first, so they are saved even if the training fails.
         mlflow.log_params(
             {
-                "model": "LinearRegression",
+                "model": type(regressor).__name__,
                 "scaler": "StandardScaler",
                 "random_state": RANDOM_STATE,
                 "train_rows": len(X_train),
             }
         )
-        mlflow.log_metrics({f"val_{name}": value for name, value in metrics.items()})
+        if isinstance(regressor, Ridge):
+            mlflow.log_param("alpha", regressor.alpha)
+
+        model = make_pipeline(StandardScaler(), regressor)
+        model.fit(X_train, y_train)
+
+        metrics = evaluate(model, X_val, y_val)
+        mlflow.log_metrics({f"val_{metric}": value for metric, value in metrics.items()})
         mlflow.sklearn.log_model(model, name="model", input_example=X_train.head(3))
-    return run.info.run_id
+    return metrics
 
 
 def main():
@@ -81,19 +94,17 @@ def main():
     print("\nSplits:")
     print(summary)
 
-    model = build_model()
-    model.fit(X_train, y_train)
+    mlflow.set_tracking_uri(TRACKING_URI)
+    mlflow.set_experiment(EXPERIMENT)
 
-    examples = pd.DataFrame({"real": y_val, "predicted": model.predict(X_val).round(1)})
-    print("\nFirst 5 validation predictions:")
-    print(examples.head(5))
-
-    metrics = evaluate(model, X_val, y_val)
-    print(f"\nValidation RMSE: {metrics['rmse']:.2f}")
-    print(f"Validation R2:   {metrics['r2']:.3f}")
-
-    run_id = track(model, metrics, X_train)
-    print(f"\nSaved in MLflow, run id: {run_id}")
+    results = {
+        name: train_and_track(name, regressor, X_train, y_train, X_val, y_val)
+        for name, regressor in candidate_models().items()
+    }
+    ranking = pd.DataFrame(results).T.sort_values("rmse")
+    print("\nValidation results, best first:")
+    print(ranking.round(3))
+    print(f"\nBest model: {ranking.index[0]}")
 
 
 if __name__ == "__main__":
